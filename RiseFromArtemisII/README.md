@@ -8,8 +8,6 @@ En la vida real su trabajo es flotar dentro de la cabina para mostrar cuando la
 nave entra en gravedad cero. Aqui hace lo mismo: con FreeIva se puede agarrar,
 soltar y dejar flotando.
 
-Hecho por **MADEBYAI**.
-
 ---
 
 ## Descarga
@@ -82,7 +80,7 @@ La lista se genero escaneando los `INTERNAL` reales de esta instalacion.
 {
     PROP
     {
-        name = MADEBYAI_Rise
+        name = Rise_ZGI
         position = 0.35, 0.2, 0
         rotation = 0, 180, 0
         scale = 1, 1, 1
