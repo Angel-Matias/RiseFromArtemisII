@@ -1,0 +1,4 @@
+# Mantener los ficheros byte a byte iguales a lo desplegado en GameData (LF)
+* text=auto eol=lf
+*.mu binary
+*.png binary

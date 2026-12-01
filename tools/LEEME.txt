@@ -1,0 +1,39 @@
+HERRAMIENTAS - MADEBYAI-CabinProp
+=================================
+
+No hacen falta para jugar. Solo si quieres reexportar el modelo.
+
+
+rebuild_rise_mu.py
+------------------
+Reexporta Rise.mu desde el .blend, en METROS REALES (igual que los props de
+ASET), sin tocar RiseAtlas.png:
+
+  - restaura las UVs originales de "Rise (Artemis II).blend"
+  - empaqueta las UVs en las zonas del atlas RiseAtlas (mismo LAYOUT)
+  - deja UN solo material (KSP/Diffuse + _MainTex = RiseAtlas)
+  - escala la malla a 0.1 (metros) conservando la rotacion que escribe
+    el exportador en la transformada raiz
+  - exporta Rise.mu a las dos carpetas
+
+Correr:
+  & 'C:\Program Files\Blender Foundation\Blender 4.5\blender.exe' --background --python "C:\Users\angel\Desktop\agente\tools\rebuild_rise_mu.py"
+
+Rutas en el bloque BLEND / ORIG / DIRS al principio del script.
+
+
+render_preview.py
+-----------------
+Renderiza 6 vistas para revisar el modelo sin abrir KSP.
+Salida: C:\Users\angel\Desktop\agente\preview\
+
+
+NOTAS
+-----
+- El .mu lleva la rotacion del modelo en su transformada raiz. NO hay que
+  hornearla con transform_apply(rotation=True): el exportador la vuelve a
+  escribir en la raiz y el modelo sale girado. Solo se hornea la escala.
+- Si reexportas con VARIOS materiales, revisa export_mu/mesh.py ->
+  build_submeshes(): la version que trae mete todas las caras en un solo
+  submesh y KSP termina aplicando una sola textura a todo. Este prop usa un
+  solo material justamente para esquivar ese bug. Backup: mesh.py.bak

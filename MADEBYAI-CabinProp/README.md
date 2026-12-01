@@ -1,0 +1,152 @@
+# MADEBYAI-CabinProp
+
+Prop de cabina (IVA) grabbable para Kerbal Space Program 1.12.
+
+Modelo: **Rise**, el *Zero Gravity Indicator* (ZGI) de **Artemis II** — el peluche
+con gorra cuyo diseno fue propuesto por un nino y elegido para la mision.
+En la vida real su trabajo es flotar dentro de la cabina para mostrar cuando la
+nave entra en gravedad cero. Aqui hace lo mismo: con FreeIva se puede agarrar,
+soltar y dejar flotando.
+
+Hecho por **MADEBYAI**.
+
+---
+
+## Requisitos
+
+- **KSP 1.12.x**
+- **ModuleManager** (para el `:NEEDS[FreeIva]` y el parche de colocación)
+- **FreeIva** — recomendado. Sin FreeIva el prop se ve, pero **no se puede agarrar**
+  (el modulo `PhysicalProp` es de FreeIva).
+
+---
+
+## Instalacion
+
+1. Copia la carpeta `MADEBYAI-CabinProp` dentro de `KerbalSpaceProgram/GameData/`.
+2. El modelo y su textura ya vienen incluidos:
+   - `Props/Rise/Rise.mu`
+   - `Props/Rise/RiseAtlas.png`
+3. Coloca el prop en una cabina (ver abajo).
+4. Reinicia KSP.
+
+---
+
+## Texturas
+
+El modelo usa **una sola textura** (`RiseAtlas.png`, 2048×2048) para los tres
+materiales, con las partes en zonas separadas del atlas:
+
+| Parte | Zona del atlas |
+|---|---|
+| Capucha / globo (mapamundi) | izquierda (U 0.00–0.60) |
+| Visera | abajo-derecha (U 0.60–1.00, V 0.00–0.50) |
+| Cara / cabeza | arriba-derecha (U 0.60–1.00, V 0.50–1.00) |
+
+Se hace así a propósito: un solo material y un solo submesh evitan los problemas
+de reparto de texturas entre materiales al importar en KSP.
+
+
+---
+
+## Colocar el prop en las cabinas
+
+`Patches/RisePlacement.cfg` **ya esta activo** y coloca el peluche en **57
+`INTERNAL`s**: todas las cabinas `mk1/mk2/mk3` stock, y sus variantes
+`DE_IVAExtension`, `KSA`, `MAS` y `RPM` (las que cambia el selector de IVA).
+La lista se genero escaneando los `INTERNAL` reales de esta instalacion.
+
+```cfg
+@INTERNAL[Mk1-3]
+{
+    PROP
+    {
+        name = MADEBYAI_Rise
+        position = 0.35, 0.2, 0
+        rotation = 0, 180, 0
+        scale = 1, 1, 1
+    }
+}
+```
+
+| Campo | Que es |
+|---|---|
+| `position` | metros dentro de la cabina (X, Y, Z) |
+| `rotation` | grados (X, Y, Z) |
+| `scale` | tamano; `1` es el tamano real (25 cm) |
+
+### Tamano: igual que los props de ASET
+
+El modelo esta **modelado en metros**, igual que los props de ASET, asi que se
+coloca con `scale = 1` como ellos (sus `BigBag`/`MediumBag`/`CrewManual` van a
+`1,1,1`). Para comparar, los props de ASET miden:
+
+| Prop ASET | Tamano del modelo |
+|---|---|
+| `BigBag` | 0.276 x 0.288 x 0.442 m |
+| `MediumBag` | 0.270 x 0.125 x 0.222 m |
+| `CrewManual01` | 0.202 x 0.345 x 0.042 m |
+| **Rise** | **0.278 x 0.252 x 0.219 m** |
+
+La posicion inicial (`0.35, 0.2, 0`) sale del hueco donde ASET coloca su
+`ASET_RecoveryBeacon` en el mk1 pod (`0.386, 0.200, 0.004`), metido 3 cm hacia
+dentro para que el peluche no toque la pared. La `rotation = 0, 180, 0` gira la
+cara (que en el modelo mira a +X) hacia el centro de la cabina.
+
+**Si sale muy grande o muy chico:** cambia `scale` en el bloque de esa cabina
+(`0.8` mas chico, `1.2` mas grande).
+
+**Si no lo ves en alguna cabina:** cambia `position` en ese bloque, de 0.1 en
+0.1 (por ejemplo `0, 0.55, -0.3`). Cada cabina tiene el origen en un sitio
+distinto, asi que una posicion universal no puede ser perfecta en todas.
+
+---
+
+## Exportar el modelo desde Blender (io_object_mu)
+
+Checklist que evita los errores clasicos:
+
+1. **Shader**: `KSP/Diffuse` en el panel **Mu Shader** → `shaderName`.
+2. **Textura en el nodo** `_MainTex` (para verlo en Blender).
+3. **Textura tambien en Mu Shader → Textures → `_MainTex`** (esto es lo que se
+   exporta al `.mu`). Si solo pones una de las dos, en KSP sale sin textura.
+4. **Vertex colors en blanco**: si el material usa `Vertex Color`, sin atributo de
+   color el resultado es **negro**. Crea uno y pintalo blanco.
+5. **Export Mu** → `Props/Rise/Rise.mu`.
+
+### Bug de io_object_mu con varios materiales
+
+La version del addon `io_object_mu` usada para exportar tiene un fallo en
+`export_mu/mesh.py` → `build_submeshes()`: mete **todas** las caras en **un unico
+submesh**. En el `.mu` el reparto de texturas va por submesh, asi que KSP acaba
+aplicando **una sola textura a todo el modelo**.
+
+Por eso este prop usa **un solo material + atlas**: no depende de ese reparto.
+Si algun dia quieres varios materiales, parchea la funcion para agrupar por
+`tri.material_index`:
+
+```python
+def build_submeshes(mesh):
+    submeshes = [[] for _ in range(len(mesh.materials))]
+    for i, tri in enumerate(mesh.loop_triangles):
+        submeshes[tri.material_index].append(i)
+    return submeshes
+```
+
+
+---
+
+## Notas honestas
+
+- El prop **no tiene funcion**: solo se agarra, se suelta y hace ruido al caer.
+- Probado en KSP 1.12.5 (Epic) con FreeIva 0.2.20, junto a ASET, DE_IVAExtension,
+  KSA, MAS y RPM.
+- `MADEBYAI-CabinProp.version` y `.netkan` llevan URLs de ejemplo: hay que poner
+  las reales (GitHub o SpaceDock) antes de publicar en CKAN.
+
+
+---
+
+## Licencia
+
+MIT. Ver `LICENSE.txt`.
