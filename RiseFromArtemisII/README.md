@@ -19,7 +19,7 @@ Hecho por **MADEBYAI**.
   [releases/latest](https://github.com/Angel-Matias/RiseFromArtemisII/releases/latest)
   → descarga `RiseFromArtemisII-<version>.zip`.
 - **CKAN**: cuando el mod este en el indice, aparece como
-  **Rise from Artemis II: Cabin Prop for FreeIva**.
+  **Rise from Artemis II - Cabin Prop for FreeIva**.
 
 ---
 

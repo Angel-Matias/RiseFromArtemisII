@@ -38,5 +38,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "$GITHUB_REF_NAME" "RiseFromArtemisII-$VER.zip" \
-            --title "Rise from Artemis II $VER" \
+            --title "Rise from Artemis II - Cabin Prop for FreeIva $VER" \
             --generate-notes
