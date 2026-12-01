@@ -1,7 +1,6 @@
-# Rise from Artemis II
+# "Rise" the ZGI from Artemis II - Cabin Prop for FreeIva
 
-**Cabin Prop for FreeIva** — peluche de cabina (IVA) agarrable para Kerbal Space
-Program 1.12.
+Peluche de cabina (IVA) agarrable para Kerbal Space Program 1.12.
 
 Modelo: **Rise**, el *Zero Gravity Indicator* (ZGI) de **Artemis II** — el peluche
 con gorra cuyo diseno fue propuesto por un nino y elegido para la mision.
@@ -19,7 +18,7 @@ Hecho por **MADEBYAI**.
   [releases/latest](https://github.com/Angel-Matias/RiseFromArtemisII/releases/latest)
   → descarga `RiseFromArtemisII-<version>.zip`.
 - **CKAN**: cuando el mod este en el indice, aparece como
-  **Rise from Artemis II - Cabin Prop for FreeIva**.
+  **"Rise" the ZGI from Artemis II - Cabin Prop for FreeIva**.
 
 ---
 

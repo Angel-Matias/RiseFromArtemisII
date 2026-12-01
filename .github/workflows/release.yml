@@ -36,7 +36,8 @@ jobs:
       - name: Publicar release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MOD_NAME: '"Rise" the ZGI from Artemis II - Cabin Prop for FreeIva'
         run: |
           gh release create "$GITHUB_REF_NAME" "RiseFromArtemisII-$VER.zip" \
-            --title "Rise from Artemis II - Cabin Prop for FreeIva $VER" \
+            --title "$MOD_NAME $VER" \
             --generate-notes
