@@ -5,8 +5,12 @@
     "abstract": "Peluche Rise (Artemis II Zero Gravity Indicator) como prop IVA grabbable de FreeIva, sin funcion. Se instala solo en cabinas.",
     "author": "MADEBYAI",
     "license": "MIT",
-    "version": "1.0.0",
+    "release_status": "stable",
     "ksp_version": "1.12",
+    "tags": [
+        "crew",
+        "graphics"
+    ],
     "depends": [
         { "name": "ModuleManager" }
     ],
@@ -19,6 +23,9 @@
             "install_to": "GameData"
         }
     ],
-    "_note": "PLANTILLA: sustituye este bloque por un $kref real (GitHub/SpaceDock) antes de publicar en CKAN."
+    "$kref": "#/ckan/github/USUARIO/MADEBYAI-CabinProp/asset_match/^MADEBYAI-CabinProp-v?[0-9.]+\\.zip$",
+    "resources": {
+        "homepage": "https://github.com/USUARIO/MADEBYAI-CabinProp",
+        "repository": "https://github.com/USUARIO/MADEBYAI-CabinProp"
+    }
 }
-

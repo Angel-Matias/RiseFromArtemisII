@@ -12,6 +12,15 @@ Hecho por **MADEBYAI**.
 
 ---
 
+## Descarga
+
+- **Release de GitHub** (recomendado):
+  [releases/latest](https://github.com/USUARIO/MADEBYAI-CabinProp/releases/latest)
+  → descarga `MADEBYAI-CabinProp-<version>.zip`.
+- **CKAN**: cuando el mod este en el indice, aparece como **MADEBYAI Cabin Prop**.
+
+---
+
 ## Requisitos
 
 - **KSP 1.12.x**
@@ -22,6 +31,17 @@ Hecho por **MADEBYAI**.
 ---
 
 ## Instalacion
+
+### Desde el zip de la release
+
+1. Descomprime `MADEBYAI-CabinProp-<version>.zip`.
+2. Arrastra la carpeta `MADEBYAI-CabinProp` a `KerbalSpaceProgram/GameData/`.
+3. Reinicia KSP.
+
+El zip solo contiene esa carpeta, asi que no se puede instalar mal: todo lo que
+necesita el mod va dentro.
+
+### Manual (desde el repo)
 
 1. Copia la carpeta `MADEBYAI-CabinProp` dentro de `KerbalSpaceProgram/GameData/`.
 2. El modelo y su textura ya vienen incluidos:
@@ -141,9 +161,26 @@ def build_submeshes(mesh):
 - El prop **no tiene funcion**: solo se agarra, se suelta y hace ruido al caer.
 - Probado en KSP 1.12.5 (Epic) con FreeIva 0.2.20, junto a ASET, DE_IVAExtension,
   KSA, MAS y RPM.
-- `MADEBYAI-CabinProp.version` y `.netkan` llevan URLs de ejemplo: hay que poner
-  las reales (GitHub o SpaceDock) antes de publicar en CKAN.
+- `MADEBYAI-CabinProp.version` y `.netkan` apuntan a este repositorio de GitHub;
+  si cambias de usuario u organizacion hay que actualizar esas URLs.
 
+
+---
+
+## Publicar una version nueva (mantenedor)
+
+1. Cambia `VERSION` en `MADEBYAI-CabinProp.version`.
+2. `git commit -am "release: X.Y.Z"` y `git push`.
+3. `git tag vX.Y.Z` y `git push origin vX.Y.Z`.
+4. GitHub Actions crea `MADEBYAI-CabinProp-X.Y.Z.zip` y publica la release con
+   ese zip adjunto. Si el tag no coincide con `.version`, el workflow falla a
+   proposito (asi no se publica un zip con la version equivocada).
+
+Para generar el mismo zip en local sin tocar GitHub:
+
+```
+powershell -ExecutionPolicy Bypass -File tools\make_zip.ps1
+```
 
 ---
 

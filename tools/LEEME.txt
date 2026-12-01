@@ -28,6 +28,16 @@ Renderiza 6 vistas para revisar el modelo sin abrir KSP.
 Salida: C:\Users\angel\Desktop\agente\preview\
 
 
+make_zip.ps1
+------------
+Crea en la raiz del repo el zip que se sube a GitHub Releases
+(MADEBYAI-CabinProp-<version>.zip), leyendo la version del .version:
+
+  powershell -ExecutionPolicy Bypass -File tools\make_zip.ps1
+
+El workflow .github/workflows/release.yml lo genera igual al subir un tag vX.Y.Z.
+
+
 NOTAS
 -----
 - El .mu lleva la rotacion del modelo en su transformada raiz. NO hay que
