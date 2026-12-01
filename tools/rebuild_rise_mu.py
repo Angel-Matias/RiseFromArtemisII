@@ -131,7 +131,23 @@ print("TAMANO (m): X %.3f  Y %.3f  Z %.3f   centro (%.3f, %.3f, %.3f)"
       % (max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs),
          (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, (min(zs) + max(zs)) / 2))
 
-# --- 5) exportar ---
+# --- 5) capa de Unity ---
+# El .mu guarda tag+layer por objeto. Con layer 0 (Default) la camara de IVA no
+# dibuja el prop: se ve desde fuera mirando por la ventana, pero no en la vista
+# interna. Los props de ASET usan layer 20 ("Internal Space").
+LAYER = 20
+
+
+def set_layer(ob):
+    ob.muproperties.layer = LAYER
+    for c in ob.children:
+        set_layer(c)
+
+
+set_layer(t)
+print("LAYER:", t.muproperties.layer, "| tag:", t.muproperties.tag)
+
+# --- 6) exportar ---
 for d in DIRS:
     p = os.path.join(d, "Rise.mu")
     bpy.ops.export_object.ksp_mu(filepath=p, check_existing=False)

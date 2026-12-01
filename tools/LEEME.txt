@@ -47,3 +47,10 @@ NOTAS
   build_submeshes(): la version que trae mete todas las caras en un solo
   submesh y KSP termina aplicando una sola textura a todo. Este prop usa un
   solo material justamente para esquivar ese bug. Backup: mesh.py.bak
+
+NOTA DE CAPA (layer)
+--------------------
+El .mu guarda una capa (layer) por objeto. Si queda en 0 (Default) la camara
+de IVA (Espacio Interno) no dibuja el prop: se ve desde fuera por la ventana
+pero no en la vista interna. Los props de ASET usan layer 20 ("Internal Space").
+Por eso rebuild_rise_mu.py pone obj.muproperties.layer = 20 antes de exportar.
