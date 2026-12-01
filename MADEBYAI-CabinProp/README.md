@@ -2,7 +2,7 @@
 
 Prop de cabina (IVA) grabbable para Kerbal Space Program 1.12.
 
-Modelo: **Rise**, el *Zero Gravity Indicator* (ZGI) de **Artemis II** — el peluche
+Modelo: **Rise**, el *Zero Gravity Indicator* (ZGI) de **Artemis II** â€” el peluche
 con gorra cuyo diseno fue propuesto por un nino y elegido para la mision.
 En la vida real su trabajo es flotar dentro de la cabina para mostrar cuando la
 nave entra en gravedad cero. Aqui hace lo mismo: con FreeIva se puede agarrar,
@@ -15,8 +15,8 @@ Hecho por **MADEBYAI**.
 ## Descarga
 
 - **Release de GitHub** (recomendado):
-  [releases/latest](https://github.com/USUARIO/MADEBYAI-CabinProp/releases/latest)
-  → descarga `MADEBYAI-CabinProp-<version>.zip`.
+  [releases/latest](https://github.com/Angel-Matias/MADEBYAI-CabinProp/releases/latest)
+  â†’ descarga `MADEBYAI-CabinProp-<version>.zip`.
 - **CKAN**: cuando el mod este en el indice, aparece como **MADEBYAI Cabin Prop**.
 
 ---
@@ -24,8 +24,8 @@ Hecho por **MADEBYAI**.
 ## Requisitos
 
 - **KSP 1.12.x**
-- **ModuleManager** (para el `:NEEDS[FreeIva]` y el parche de colocación)
-- **FreeIva** — recomendado. Sin FreeIva el prop se ve, pero **no se puede agarrar**
+- **ModuleManager** (para el `:NEEDS[FreeIva]` y el parche de colocaciÃ³n)
+- **FreeIva** â€” recomendado. Sin FreeIva el prop se ve, pero **no se puede agarrar**
   (el modulo `PhysicalProp` es de FreeIva).
 
 ---
@@ -54,16 +54,16 @@ necesita el mod va dentro.
 
 ## Texturas
 
-El modelo usa **una sola textura** (`RiseAtlas.png`, 2048×2048) para los tres
+El modelo usa **una sola textura** (`RiseAtlas.png`, 2048Ã—2048) para los tres
 materiales, con las partes en zonas separadas del atlas:
 
 | Parte | Zona del atlas |
 |---|---|
-| Capucha / globo (mapamundi) | izquierda (U 0.00–0.60) |
-| Visera | abajo-derecha (U 0.60–1.00, V 0.00–0.50) |
-| Cara / cabeza | arriba-derecha (U 0.60–1.00, V 0.50–1.00) |
+| Capucha / globo (mapamundi) | izquierda (U 0.00â€“0.60) |
+| Visera | abajo-derecha (U 0.60â€“1.00, V 0.00â€“0.50) |
+| Cara / cabeza | arriba-derecha (U 0.60â€“1.00, V 0.50â€“1.00) |
 
-Se hace así a propósito: un solo material y un solo submesh evitan los problemas
+Se hace asÃ­ a propÃ³sito: un solo material y un solo submesh evitan los problemas
 de reparto de texturas entre materiales al importar en KSP.
 
 
@@ -126,18 +126,18 @@ distinto, asi que una posicion universal no puede ser perfecta en todas.
 
 Checklist que evita los errores clasicos:
 
-1. **Shader**: `KSP/Diffuse` en el panel **Mu Shader** → `shaderName`.
+1. **Shader**: `KSP/Diffuse` en el panel **Mu Shader** â†’ `shaderName`.
 2. **Textura en el nodo** `_MainTex` (para verlo en Blender).
-3. **Textura tambien en Mu Shader → Textures → `_MainTex`** (esto es lo que se
+3. **Textura tambien en Mu Shader â†’ Textures â†’ `_MainTex`** (esto es lo que se
    exporta al `.mu`). Si solo pones una de las dos, en KSP sale sin textura.
 4. **Vertex colors en blanco**: si el material usa `Vertex Color`, sin atributo de
    color el resultado es **negro**. Crea uno y pintalo blanco.
-5. **Export Mu** → `Props/Rise/Rise.mu`.
+5. **Export Mu** â†’ `Props/Rise/Rise.mu`.
 
 ### Bug de io_object_mu con varios materiales
 
 La version del addon `io_object_mu` usada para exportar tiene un fallo en
-`export_mu/mesh.py` → `build_submeshes()`: mete **todas** las caras en **un unico
+`export_mu/mesh.py` â†’ `build_submeshes()`: mete **todas** las caras en **un unico
 submesh**. En el `.mu` el reparto de texturas va por submesh, asi que KSP acaba
 aplicando **una sola textura a todo el modelo**.
 
@@ -162,7 +162,7 @@ def build_submeshes(mesh):
 - Probado en KSP 1.12.5 (Epic) con FreeIva 0.2.20, junto a ASET, DE_IVAExtension,
   KSA, MAS y RPM.
 - `MADEBYAI-CabinProp.version` y `.netkan` apuntan a este repositorio de GitHub;
-  si cambias de usuario u organizacion hay que actualizar esas URLs.
+  si cambias de Angel-Matias u organizacion hay que actualizar esas URLs.
 
 
 ---
