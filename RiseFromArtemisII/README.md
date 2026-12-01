@@ -34,11 +34,14 @@ soltar y dejar flotando.
 ### Desde el zip de la release
 
 1. Descomprime `RiseFromArtemisII-<version>.zip`.
-2. Arrastra la carpeta `RiseFromArtemisII` a `KerbalSpaceProgram/GameData/`.
+2. Veras una carpeta `GameData`. Copiala (o su contenido) en la raiz de KSP:
+   `KerbalSpaceProgram/GameData/RiseFromArtemisII/...`
+   Si ya tienes una carpeta `GameData`, basta con meter `RiseFromArtemisII`
+   dentro de ella.
 3. Reinicia KSP.
 
-El zip solo contiene esa carpeta, asi que no se puede instalar mal: todo lo que
-necesita el mod va dentro.
+El zip lleva la carpeta `GameData` para que quede claro donde va: todo lo que
+necesita el mod va dentro de `GameData/RiseFromArtemisII`.
 
 ### Manual (desde el repo)
 

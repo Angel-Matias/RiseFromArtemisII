@@ -12,3 +12,7 @@ __pycache__/
 
 # Zips de distribucion generados
 *.zip
+
+# Carpeta de staging para el zip (se crea al generar el release)
+/GameData/
+

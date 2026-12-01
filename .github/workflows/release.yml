@@ -1,7 +1,8 @@
 name: Release
 
 # Al subir un tag tipo v1.0.0 se crea el zip del mod y se publica como release.
-# Ese zip es el que descargan los usuarios y el que usa CKAN (ver el .netkan).
+# El zip lleva GameData/RiseFromArtemisII en la raiz, asi que el usuario solo
+# tiene que extraerlo en la carpeta de KSP (o arrastrar GameData).
 
 on:
   push:
@@ -28,10 +29,13 @@ jobs:
           fi
           echo "VER=$VER" >> "$GITHUB_ENV"
 
-      # El zip lleva la carpeta RiseFromArtemisII en la raiz, asi que el
-      # usuario solo tiene que arrastrarla a GameData (y CKAN la instala igual).
       - name: Crear zip
-        run: zip -r "RiseFromArtemisII-$VER.zip" RiseFromArtemisII -x '*.DS_Store'
+        run: |
+          rm -rf GameData
+          mkdir -p GameData
+          cp -r RiseFromArtemisII GameData/
+          zip -r "RiseFromArtemisII-$VER.zip" GameData -x '*.DS_Store'
+          rm -rf GameData
 
       - name: Publicar release
         env:
