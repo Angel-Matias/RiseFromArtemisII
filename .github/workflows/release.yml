@@ -20,23 +20,23 @@ jobs:
       - name: Comprobar que el tag coincide con .version
         run: |
           TAG="${GITHUB_REF_NAME#v}"
-          VER=$(python3 -c "import json;d=json.load(open('MADEBYAI-CabinProp/MADEBYAI-CabinProp.version'))['VERSION'];print('%d.%d.%d' % (d['MAJOR'], d['MINOR'], d['PATCH']))")
+          VER=$(python3 -c "import json;d=json.load(open('RiseFromArtemisII/RiseFromArtemisII.version'))['VERSION'];print('%d.%d.%d' % (d['MAJOR'], d['MINOR'], d['PATCH']))")
           echo "tag=$TAG  .version=$VER"
           if [ "$TAG" != "$VER" ]; then
-            echo "::error::El tag ($TAG) no coincide con MADEBYAI-CabinProp.version ($VER)"
+            echo "::error::El tag ($TAG) no coincide con RiseFromArtemisII.version ($VER)"
             exit 1
           fi
           echo "VER=$VER" >> "$GITHUB_ENV"
 
-      # El zip lleva la carpeta MADEBYAI-CabinProp en la raiz, asi que el
+      # El zip lleva la carpeta RiseFromArtemisII en la raiz, asi que el
       # usuario solo tiene que arrastrarla a GameData (y CKAN la instala igual).
       - name: Crear zip
-        run: zip -r "MADEBYAI-CabinProp-$VER.zip" MADEBYAI-CabinProp -x '*.DS_Store'
+        run: zip -r "RiseFromArtemisII-$VER.zip" RiseFromArtemisII -x '*.DS_Store'
 
       - name: Publicar release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "MADEBYAI-CabinProp-$VER.zip" \
-            --title "MADEBYAI-CabinProp $VER" \
+          gh release create "$GITHUB_REF_NAME" "RiseFromArtemisII-$VER.zip" \
+            --title "Rise from Artemis II $VER" \
             --generate-notes

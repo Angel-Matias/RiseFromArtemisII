@@ -10,8 +10,8 @@ import os
 BLEND = r"C:\Users\angel\Desktop\Modelos Y Animaciones En Blender\Rise (Artemis II) (Para KSP).blend"
 ORIG = r"C:\Users\angel\Desktop\Modelos Y Animaciones En Blender\Rise (Artemis II).blend"
 DIRS = [
-    r"C:\Users\angel\Desktop\agente\MADEBYAI-CabinProp\Props\Rise",
-    r"C:\Program Files\Epic Games\KerbalSpaceProgram\English\GameData\MADEBYAI-CabinProp\Props\Rise",
+    r"C:\Users\angel\Desktop\agente\RiseFromArtemisII\Props\Rise",
+    r"C:\Program Files\Epic Games\KerbalSpaceProgram\English\GameData\RiseFromArtemisII\Props\Rise",
 ]
 TEXNAME = "RiseAtlas"
 SCALE = 0.1   # el modelo esta modelado 10x mas grande que la realidad

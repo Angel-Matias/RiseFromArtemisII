@@ -1,4 +1,4 @@
-HERRAMIENTAS - MADEBYAI-CabinProp
+HERRAMIENTAS - RiseFromArtemisII
 =================================
 
 No hacen falta para jugar. Solo si quieres reexportar el modelo.
@@ -31,7 +31,7 @@ Salida: C:\Users\angel\Desktop\agente\preview\
 make_zip.ps1
 ------------
 Crea en la raiz del repo el zip que se sube a GitHub Releases
-(MADEBYAI-CabinProp-<version>.zip), leyendo la version del .version:
+(RiseFromArtemisII-<version>.zip), leyendo la version del .version:
 
   powershell -ExecutionPolicy Bypass -File tools\make_zip.ps1
 

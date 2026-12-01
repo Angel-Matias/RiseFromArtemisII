@@ -1,7 +1,7 @@
 {
     "spec_version": "v1.34",
-    "identifier": "MADEBYAI-CabinProp",
-    "name": "MADEBYAI Cabin Prop",
+    "identifier": "RiseFromArtemisII",
+    "name": "Rise from Artemis II: Cabin Prop for FreeIva",
     "abstract": "Peluche Rise (Artemis II Zero Gravity Indicator) como prop IVA grabbable de FreeIva, sin funcion. Se instala solo en cabinas.",
     "author": "MADEBYAI",
     "license": "MIT",
@@ -12,20 +12,18 @@
         "graphics"
     ],
     "depends": [
-        { "name": "ModuleManager" }
-    ],
-    "recommends": [
+        { "name": "ModuleManager" },
         { "name": "FreeIva" }
     ],
     "install": [
         {
-            "find": "MADEBYAI-CabinProp",
+            "find": "RiseFromArtemisII",
             "install_to": "GameData"
         }
     ],
-    "$kref": "#/ckan/github/Angel-Matias/MADEBYAI-CabinProp/asset_match/^MADEBYAI-CabinProp-v?[0-9.]+\\.zip$",
+    "$kref": "#/ckan/github/Angel-Matias/RiseFromArtemisII/asset_match/^RiseFromArtemisII-v?[0-9.]+\\.zip$",
     "resources": {
-        "homepage": "https://github.com/Angel-Matias/MADEBYAI-CabinProp",
-        "repository": "https://github.com/Angel-Matias/MADEBYAI-CabinProp"
+        "homepage": "https://github.com/Angel-Matias/RiseFromArtemisII",
+        "repository": "https://github.com/Angel-Matias/RiseFromArtemisII"
     }
 }

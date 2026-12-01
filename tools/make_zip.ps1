@@ -3,16 +3,16 @@
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent $PSScriptRoot
-$mod = Join-Path $root 'MADEBYAI-CabinProp'
-$verFile = Join-Path $mod 'MADEBYAI-CabinProp.version'
+$mod = Join-Path $root 'RiseFromArtemisII'
+$verFile = Join-Path $mod 'RiseFromArtemisII.version'
 
 $ver = (Get-Content $verFile -Raw | ConvertFrom-Json).VERSION
-$name = 'MADEBYAI-CabinProp-{0}.{1}.{2}' -f $ver.MAJOR, $ver.MINOR, $ver.PATCH
+$name = 'RiseFromArtemisII-{0}.{1}.{2}' -f $ver.MAJOR, $ver.MINOR, $ver.PATCH
 $out = Join-Path $root ($name + '.zip')
 
 if (Test-Path $out) { Remove-Item $out -Force }
 
-# -Path con la carpeta hace que el zip lleve MADEBYAI-CabinProp en la raiz.
+# -Path con la carpeta hace que el zip lleve RiseFromArtemisII en la raiz.
 Compress-Archive -Path $mod -DestinationPath $out -CompressionLevel Optimal
 
 $files = (Get-ChildItem $mod -Recurse -File).Count
